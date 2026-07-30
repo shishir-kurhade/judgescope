@@ -1,0 +1,17 @@
+schema_version: "1.0"
+suite:
+  name: ExampleTel offline foundation
+  version: "0.1.0"
+dataset:
+  path: datasets/exampletel/cases.jsonl
+  schema_version: "1.0"
+adapter:
+  type: mock
+  model: deterministic-v1
+repetitions: 1
+output:
+  directory: results
+redaction:
+  enabled: true
+  no_content_logging: false
+

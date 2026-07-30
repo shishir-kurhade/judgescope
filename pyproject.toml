@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-evaluation-governance"
+version = "0.1.0"
+description = "Provider-neutral evaluation and governance for generative AI applications."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Shishir Kurhade" }]
+dependencies = ["pydantic>=2.10,<3", "PyYAML>=6.0,<7"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.14", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.9"]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.40"]
+google = ["google-genai>=1.0"]
+all-providers = [
+  "openai>=1.0",
+  "anthropic>=0.40",
+  "google-genai>=1.0",
+]
+
+[project.scripts]
+llm-eval = "llm_eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_eval"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["llm_eval"]
+mypy_path = "src"
