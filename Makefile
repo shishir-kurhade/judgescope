@@ -7,5 +7,4 @@ check:
 	mypy
 	pytest
 demo:
-	llm-eval validate datasets/exampletel/cases.jsonl
-
+	judgescope demo refund-agent
