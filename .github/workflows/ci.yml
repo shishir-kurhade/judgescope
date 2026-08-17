@@ -19,5 +19,5 @@ jobs:
       - run: ruff check .
       - run: mypy
       - run: pytest
-      - run: llm-eval validate datasets/exampletel/cases.jsonl
-
+      - run: judgescope validate datasets/exampletel/cases.jsonl
+      - run: judgescope demo refund-agent --output /tmp/judgescope-ci

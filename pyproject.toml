@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "llm-evaluation-governance"
+name = "judgescope"
 version = "0.1.0"
-description = "Provider-neutral evaluation and governance for generative AI applications."
+description = "Know what your AI evaluator can judge."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -24,10 +24,13 @@ all-providers = [
 ]
 
 [project.scripts]
-llm-eval = "llm_eval.cli:main"
+judgescope = "judgescope.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/llm_eval"]
+packages = ["src/judgescope"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/refund-agent" = "judgescope/examples/refund-agent"
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-config --strict-markers"
@@ -44,5 +47,5 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["llm_eval"]
+packages = ["judgescope"]
 mypy_path = "src"

@@ -1,0 +1,11 @@
+schema_version: "1.0"
+name: Example evaluator qualification
+purpose: helpfulness
+min_labeled_examples: 60
+min_agreement: 0.90
+max_false_pass_rate: 0.10
+max_flip_rate: 0.25
+required_slices:
+  - field: fixture
+    value: synthetic
+    min_examples: 60
